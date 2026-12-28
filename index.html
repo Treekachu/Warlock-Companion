@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080506">
+<title>Infernal Grimoire | WoW Forever Demon Name Generator</title>
+<meta name="description" content="Summon a random Warlock demon name or build your own from community-reported World of Warcraft naming components.">
+<style>
+:root{color-scheme:dark;--bg:#080506;--panel:#120c0e;--red:#b72f3c;--blood:#e05c61;--line:#392025;--text:#f1e6df;--muted:#ad9393;--gold:#d4a281}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse 700px 460px at 50% 0%,#30090e 0%,#15080b 46%,transparent 100%),#080506;font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background:repeating-linear-gradient(0deg,transparent 0 4px,#2e161b 5px,transparent 6px 9px);z-index:-1}
+a{color:var(--gold);text-underline-offset:3px}
+button,input,select{font:inherit}
+button,select{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #f38983;outline-offset:3px}
+.shell{width:min(100% - 32px,780px);margin:0 auto;padding:42px 0 32px}
+header{text-align:center;margin:0 auto 28px}
+.sigil{margin:0 auto 12px;display:grid;place-items:center;width:96px;height:96px;border:1px solid #a13b40;border-radius:50%;position:relative;color:#c44b4b;box-shadow:0 0 40px #ad202e2b,inset 0 0 24px #ad202e22}
+.sigil::before,.sigil::after{content:"";position:absolute;border:1px solid #6a2b32;border-radius:50%;inset:6px}
+.sigil::after{inset:-6px;border-style:dotted;opacity:.6}
+.sigil span{font-family:"Segoe UI Symbol","DejaVu Sans",serif;font-size:65px;line-height:1;transform:translateY(-2px);text-shadow:0 0 20px #d74c4b66}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.025em;font-size:clamp(2.4rem,7vw,4.2rem);line-height:1.05;margin:0;background:linear-gradient(#f6dfc6,#b66656);background-clip:text;-webkit-background-clip:text;color:transparent}
+.tag{color:var(--muted);font-size:.97rem;letter-spacing:.08em;margin:12px 0 0}
+.ritual{background:linear-gradient(155deg,#190f12 0%,#100b0d 55%,#140b0d 100%);border:1px solid #50282e;box-shadow:0 24px 80px #0009,inset 0 1px #6c3038;border-radius:14px;padding:clamp(20px,4.5vw,34px);position:relative}
+.ritual::before{content:"";position:absolute;top:-1px;left:28%;right:28%;height:1px;background:#e36a64;box-shadow:0 0 15px #e36a64}
+label,legend,.label{font-size:.82rem;color:#d0ada8;font-weight:650;letter-spacing:.05em;display:block;margin:0 0 8px}
+select,input[type=search]{width:100%;background:#0b0709;color:var(--text);border:1px solid #553037;border-radius:7px;padding:13px 14px;min-height:48px}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#cb8e86 50%),linear-gradient(135deg,#cb8e86 50%,transparent 50%);background-position:calc(100% - 20px) center,calc(100% - 14px) center;background-size:6px 6px;background-repeat:no-repeat;padding-right:38px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:end}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+.mode{display:flex;background:#090608;border:1px solid #553037;border-radius:8px;padding:4px;min-height:48px;gap:4px}
+.mode input{position:absolute;opacity:0;width:1px;height:1px}
+.mode label{font-size:.95rem;letter-spacing:0;display:flex;align-items:center;justify-content:center;margin:0;flex:1;min-height:38px;border-radius:5px;cursor:pointer;color:#b79b99}
+.mode input:checked+label{background:#472027;color:#fff1e9;box-shadow:inset 0 0 0 1px #a34449}
+.mode input:focus-visible+label{outline:2px solid #f38983;outline-offset:2px}
+.custom{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:21px}
+[hidden]{display:none!important}
+.helper{font-size:.83rem;color:var(--muted);margin:9px 0 0}
+.result{margin-top:25px;position:relative;border:1px solid #482128;border-radius:9px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:radial-gradient(ellipse at center,#381015 0%,#190c10 45%,#0b0709 78%);padding:24px 14px}
+.result::before,.result::after{content:"";position:absolute;pointer-events:none;border:1px solid #a23e3927;border-radius:50%;width:245px;height:245px;top:50%;left:50%;transform:translate(-50%,-50%)}
+.result::after{width:208px;height:208px;border-style:dashed;opacity:.75}
+.result>*{position:relative;z-index:1}
+.result-type{color:#cc8281;letter-spacing:.17em;text-transform:uppercase;font-size:.68rem;font-weight:700}
+.name{font:500 clamp(2.5rem,8vw,4.35rem)/1.15 Georgia,"Times New Roman",serif;color:#ffe0c6;text-shadow:0 0 26px #f05c485b;overflow-wrap:anywhere;margin:7px 0 6px}
+.result-meta{color:#aa8887;font-size:.81rem}
+.actions{display:grid;grid-template-columns:1fr auto;gap:12px;margin-top:14px}
+button{border:1px solid #603039;color:var(--text);border-radius:7px;padding:12px 19px;font-weight:650;background:#1c1114;transition:background .15s,border-color .15s,transform .15s;min-height:48px}
+button:hover{border-color:#ba5558;background:#392026}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.42;cursor:not-allowed}
+.primary{background:linear-gradient(#aa303b,#751720);border-color:#bf4851;color:#fff4ee;letter-spacing:.07em;text-transform:uppercase;box-shadow:0 4px 22px #8b1d2a33}
+.primary:hover{background:linear-gradient(#c3434b,#8d202a)}
+.copy{min-width:118px}
+.note{margin:18px 0 0;text-align:center;color:#b99c99;font-size:.79rem}
+details{margin-top:19px;border:1px solid #40252a;background:#100b0d;border-radius:9px}
+summary{cursor:pointer;padding:16px 20px;color:#e2c2ba;font-weight:650}
+summary::marker{color:#c66b69}
+.browse{padding:0 20px 20px}
+.browsebar{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin:0 0 12px}
+.browsebar span{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.names{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;min-height:40px}
+.name-item{border:1px solid #38252a;background:#0b0809;min-height:38px;text-align:left;padding:8px 9px;font-size:.83rem;font-weight:500;overflow-wrap:anywhere}
+.pages{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.pages button{min-height:37px;font-size:.8rem;padding:7px 14px}
+.pages span{color:var(--muted);font-size:.8rem;text-align:center}
+.sources{font-size:.8rem;color:#ac9493;padding:0 20px 16px}
+.sources p{margin:0 0 10px}
+.sources ul{margin:0;padding-left:20px}
+footer{text-align:center;color:#8f7473;font-size:.78rem;margin-top:19px}
+@media(max-width:570px){.shell{padding-top:28px}.sigil{width:79px;height:79px}.sigil span{font-size:54px}.controls{grid-template-columns:1fr;gap:15px}.custom{gap:10px}.actions{grid-template-columns:1fr auto}.copy{min-width:auto;padding:12px 14px}.names{grid-template-columns:repeat(2,minmax(0,1fr))}.browsebar{grid-template-columns:1fr}.browsebar span{white-space:normal}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@keyframes reveal{0%{opacity:.3;transform:scale(.93);filter:blur(5px)}100%{opacity:1;transform:scale(1);filter:blur(0)}}
+.summoned .name{animation:reveal .32s ease-out}
+</style>
+</head>
+<body>
+<main class="shell">
+<header>
+<div class="sigil" aria-hidden="true"><span>⛧</span></div>
+<h1>Infernal Grimoire</h1>
+<p class="tag">WoW Forever · Warlock Demon Name Generator</p>
+</header>
+<section class="ritual" aria-label="Demon name generator">
+<div class="controls">
+<div><label for="minion">Minion type</label><select id="minion"></select></div>
+<fieldset><legend>Summoning method</legend><div class="mode"><input id="random" name="mode" type="radio" value="random" checked><label for="random">Random</label><input id="custom" name="mode" type="radio" value="custom"><label for="custom">Custom</label></div></fieldset>
+</div>
+<div class="custom" id="customControls" hidden>
+<div><label for="prefix">Prefix</label><select id="prefix"></select></div>
+<div><label for="suffix">Suffix</label><select id="suffix"></select></div>
+</div>
+<p class="helper" id="customHint" hidden>Choose both parts, or let fate decide either one.</p>
+<div class="result" id="result" aria-live="polite" aria-atomic="true">
+<div class="result-type" id="resultType">Imp</div>
+<div class="name" id="name">—</div>
+<div class="result-meta" id="resultMeta"></div>
+</div>
+<div class="actions"><button id="generate" class="primary" type="button">⛧ &nbsp; Generate name</button><button id="copy" class="copy" type="button" disabled>Copy name</button></div>
+<p class="note">A fan-made generator using community-reported name components. It cannot rename your in-game demon or guarantee a name will roll on Forever.</p>
+</section>
+<details id="database">
+<summary>Browse possible names</summary>
+<div class="browse">
+<div class="browsebar"><input id="search" type="search" placeholder="Search the selected minion pool…" aria-label="Search possible names"><span id="count"></span></div>
+<div class="names" id="nameList"></div>
+<div class="pages"><button id="prev" type="button">Previous</button><span id="page"></span><button id="next" type="button">Next</button></div>
+<p class="helper">Select any name to summon it in the generator.</p>
+</div>
+</details>
+<details>
+<summary>About the naming pools &amp; sources</summary>
+<div class="sources">
+<p>These pools combine reported World of Warcraft name parts, including community data from other WoW versions. They are not an official or exhaustive WoW Forever database. Each listed combination is generated by pairing one prefix and one suffix; not every pairing has been independently observed. Random generation is uniform within this tool, not a claim about in-game odds.</p>
+<ul>
+<li><a href="https://www.wowhead.com/spell=688/summon-imp" target="_blank" rel="noopener noreferrer">Imp name components</a></li>
+<li><a href="https://us.forums.blizzard.com/en/wow/t/a-collection-of-voidwalker-names/184009" target="_blank" rel="noopener noreferrer">Voidwalker community collection</a></li>
+<li><a href="https://www.wowhead.com/spell=366222/summon-sayaad" target="_blank" rel="noopener noreferrer">Succubus and Incubus name components</a></li>
+<li><a href="https://www.wowhead.com/spell=691/summon-felhunter" target="_blank" rel="noopener noreferrer">Felhunter name components</a></li>
+<li><a href="https://www.wowhead.com/spell=30146/summon-felguard" target="_blank" rel="noopener noreferrer">Felguard name components</a></li>
+<li><a href="https://us.forums.blizzard.com/en/wow/t/let-us-reroll-demon-pet-names/2420570" target="_blank" rel="noopener noreferrer">Forever player-reported examples</a></li>
+</ul>
+</div>
+</details>
+<footer>Unofficial fan tool · Not affiliated with Blizzard Entertainment</footer>
+</main>
+<script>
+"use strict";
+const pools = {
+  imp: {label:"Imp",prefix:"Aba Az Bel Biz Cho Dag Gak Gar Gel Gob Jak Jub Kar Kup Laz Nal Nok Pag Pip Piz Quz Rul Rup Tar Vol Yar Yaz Zep Zig Zil Zor",suffix:"bis fip gup ham jub kin kol lop loz mat mir nam nar nik nip pad pep pit qua rin rot tai tal tik tip tog tuk uri yal yap"},
+  voidwalker:{label:"Voidwalker",prefix:"Bar Bel Char Grak' Graz' Grim Hath Hel Huk Jhaz Jhom Juk' Kal' Klath Kon Krag Krak Mak Mezz Orm Phan Sar Tang Than Thog Thok Thul Zag' Zang Zhar'",suffix:"dok gak garth gore gorg grave gron juk kath krast kresh krit los mon moth nagma nak nar nos nuz phog rath tast taz thak thang thyk vhug zazt"},
+  succubus:{label:"Succubus",prefix:"Ael Aez An Ang Ann Bet Bron Bronri Bry Carr Catt Dar Dis Dom Drus Eler Fier Glyn Hel Hes Jhor Kal Lyn Mir Naz Nim Sar Sel Sy Vil Zah",suffix:"aith ana anda antia esta eth evere lia lissa lith na neri neth ney nia nva nys ona ora rah riana rida riel tai thea thun va vina wen wena wyn xia yla ynn zola"},
+  incubus:{label:"Incubus",prefix:"Aer Alar Arg Amon Bar Brom Bur Carg Cen Cor Dak Dez Drom Eer Elar Foar Gar Hel Hes Jhan Khor Kol Llar Lur Mren Myr Nar Noor Pah Purg Qar Rav Rok Sar Selv Thil Tok Vel Zeh Zoas Zur",suffix:"aithen amand andor artus eeld eenar enbar ergos evad han igen illus imos indus itar mok mostu nardo nellum obrus omen ondus oon ordro ozos porto revus roku rondus serk severus tros uden uhan ullus umor urdo uzen yond yrro zeal zhen"},
+  felhunter:{label:"Felhunter",prefix:"Bhee Bruu Czaa Droo Flaa Fzuu Gree Ghaa Gzaa Haa Jhaa Jhuu Khaa Khii Khuu Kree Luu Maa Nhee Phuu Pryy Rhuu Shaa Sloo Sruu Thoo Traa Wraa Zhaa",suffix:"dhon dhum dhun dom drom dym fen fenn fum fun fuun ghon ghun grom grym jhom kun lum mon myn nam nhym nom num phom roon shon thun thuun tom zhem zun zuum"},
+  felguard:{label:"Felguard",prefix:"Akin Akra Arak Blag Bleek Chinil Erak Flaa Haa Ikzil Izik Jhuu Kee Kir Klek Koul Kowl Kren Krim Leesh Neel Okin Orik Rinn Rivin Shaa Skel Skree Skurik Thoo Vazeel Vee Vinik Zerik Zilik Zuril",suffix:"ashak dhun faran fazag feril ghun goril gozin kazul kilig korak korill krill kryz maal minul nash nixx orill raksha rike roon shak shekor shok shokin shril thun tom vazin vazul vegen zekeel zeras zinul zugul"}
+};
+for(const pool of Object.values(pools)){
+  pool.prefix=[...new Set(pool.prefix.split(" "))].sort((a,b)=>a.localeCompare(b));
+  pool.suffix=[...new Set(pool.suffix.split(" "))].sort((a,b)=>a.localeCompare(b));
+  pool.names=[...new Set(pool.prefix.flatMap(p=>pool.suffix.map(s=>p+s)))].sort((a,b)=>a.localeCompare(b));
+}
+const $=id=>document.getElementById(id);
+const minion=$("minion"), prefix=$("prefix"), suffix=$("suffix"), result=$("result");
+let activePage=0, displayedName="",copyReset;
+const pageSize=32;
+const fmt=n=>n.toLocaleString("en-US");
+const current=()=>pools[minion.value];
+const randomOf=list=>list[Math.floor(Math.random()*list.length)];
+function setOptions(element, values, randomLabel){
+  element.replaceChildren(new Option(randomLabel,""));
+  for(const value of values) element.add(new Option(value,value));
+}
+function updateMode(){
+  const custom=$("custom").checked;
+  $("customControls").hidden=!custom;
+  $("customHint").hidden=!custom;
+}
+function displayName(name, animate=true){
+  displayedName=name;
+  $("name").textContent=name;
+  $("resultType").textContent=current().label;
+  $("resultMeta").textContent=fmt(current().names.length)+" theoretical combinations in this pool";
+  $("copy").disabled=false;
+  $("copy").textContent="Copy name";
+  clearTimeout(copyReset);
+  if(animate){
+    result.classList.remove("summoned");
+    void result.offsetWidth;
+    result.classList.add("summoned");
+  }
+}
+function generate(animate=true){
+  const pool=current();
+  let first=($("custom").checked&&prefix.value)||randomOf(pool.prefix);
+  let last=($("custom").checked&&suffix.value)||randomOf(pool.suffix);
+  displayName(first+last,animate);
+}
+function updateMinion(){
+  const pool=current();
+  setOptions(prefix,pool.prefix,"Any prefix");
+  setOptions(suffix,pool.suffix,"Any suffix");
+  $("search").value="";
+  activePage=0;
+  generate(false);
+  renderNames();
+}
+function renderNames(){
+  const q=$("search").value.trim().toLowerCase().replaceAll("’","'");
+  const matching=current().names.filter(name=>name.toLowerCase().includes(q));
+  const pageCount=Math.ceil(matching.length/pageSize);
+  activePage=Math.max(0,Math.min(activePage,pageCount-1));
+  $("count").textContent=fmt(matching.length)+" matching names";
+  $("page").textContent=pageCount?"Page "+(activePage+1)+" of "+pageCount:"No matches";
+  $("prev").disabled=activePage===0;
+  $("next").disabled=activePage>=pageCount-1;
+  const list=$("nameList"); list.replaceChildren();
+  if(!matching.length){const p=document.createElement("p");p.className="helper";p.textContent="No names match your search.";list.append(p);return;}
+  const fragment=document.createDocumentFragment();
+  for(const name of matching.slice(activePage*pageSize,(activePage+1)*pageSize)){
+    const button=document.createElement("button");button.type="button";button.className="name-item";button.textContent=name;
+    button.addEventListener("click",()=>{
+      const pair=current().prefix.flatMap(p=>current().suffix.map(s=>[p,s])).find(([p,s])=>p+s===name);
+      $("custom").checked=true;updateMode();
+      if(pair){prefix.value=pair[0];suffix.value=pair[1];}
+      displayName(name);
+      result.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+    });
+    fragment.append(button);
+  }
+  list.append(fragment);
+}
+async function copyName(){
+  if(!displayedName)return;
+  let copied=false;
+  try{if(navigator.clipboard){await navigator.clipboard.writeText(displayedName);copied=true;}}catch{}
+  if(!copied){
+    const el=document.createElement("textarea");el.value=displayedName;el.style.cssText="position:fixed;left:-9999px;top:0";document.body.append(el);el.select();
+    try{copied=document.execCommand("copy");}catch{}el.remove();$("copy").focus();
+  }
+  $("copy").textContent=copied?"Copied!":"Select to copy";
+  if(!copied){const range=document.createRange();range.selectNodeContents($("name"));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);}
+  clearTimeout(copyReset);copyReset=setTimeout(()=>$("copy").textContent="Copy name",1800);
+}
+for(const [key,pool] of Object.entries(pools))minion.add(new Option(pool.label,key));
+minion.addEventListener("change",updateMinion);
+document.querySelectorAll('input[name="mode"]').forEach(r=>r.addEventListener("change",updateMode));
+$("generate").addEventListener("click",()=>generate());
+$("copy").addEventListener("click",copyName);
+$("search").addEventListener("input",()=>{activePage=0;renderNames();});
+$("prev").addEventListener("click",()=>{activePage--;renderNames();});
+$("next").addEventListener("click",()=>{activePage++;renderNames();});
+updateMode();updateMinion();
+</script>
+</body>
+</html>
